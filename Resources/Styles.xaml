@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- prefer to use MaterialDesign themes if available -->
+  <ResourceDictionary.MergedDictionaries>
+     <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/MaterialDesignColor.DeepPurple.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/MaterialDesignColor.Lime.xaml" />
+    <!-- also include app theme definitions -->
+    <ResourceDictionary Source="/SalesManagerApp;component/Resources/Theme/LightTheme.xaml" />
+    <!-- High contrast fallback -->
+    <ResourceDictionary>
+      <SolidColorBrush x:Key="HighContrastBackground" Color="#000000" />
+    </ResourceDictionary>
+  </ResourceDictionary.MergedDictionaries>
+  <Style TargetType="Window">
+    <Setter Property="FontFamily" Value="Segoe UI" />
+    <Setter Property="Background" Value="{DynamicResource MaterialDesignPaper}" />
+  </Style>
+
+  <!-- basic brushes used by app (fallbacks if Material not present) -->
+  <SolidColorBrush x:Key="PrimaryBrush" Color="#FF3F51B5" />
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFFFF" />
+  <SolidColorBrush x:Key="StatusRedBrush" Color="#D32F2F" />
+
+  <Style x:Key="RoundedButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+    <Setter Property="Padding" Value="8,6" />
+    <Setter Property="Margin" Value="4" />
+  </Style>
+
+  <Style TargetType="DataGrid" x:Key="CardDataGrid">
+    <Setter Property="RowBackground" Value="#F7F7FB" />
+    <Setter Property="AlternatingRowBackground" Value="#FFFFFF" />
+    <Setter Property="GridLinesVisibility" Value="None" />
+    <Setter Property="HeadersVisibility" Value="Column" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="ColumnHeaderHeight" Value="36" />
+    <Setter Property="CellStyle">
+      <Setter.Value>
+        <Style TargetType="DataGridCell">
+          <Setter Property="Padding" Value="8,4" />
+          <Setter Property="BorderThickness" Value="0" />
+        </Style>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="SidebarButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="10" />
+    <Setter Property="Margin" Value="4" />
+  </Style>
+
+  <!-- Toast template for simple message list bound to ToastHost ItemsControl -->
+  <DataTemplate x:Key="ToastItemTemplate">
+    <Border Background="#333" CornerRadius="6" Padding="8" Margin="0,4" Opacity="0.0" x:Name="Root">
+      <Border.Resources>
+        <Storyboard x:Key="Enter" >
+          <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="0.95" Duration="0:0:0.25" />
+          <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-8" To="0" Duration="0:0:0.25" />
+        </Storyboard>
+        <Storyboard x:Key="Exit">
+          <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0.95" To="0" Duration="0:0:0.35" />
+          <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="0" To="-10" Duration="0:0:0.35" />
+        </Storyboard>
+      </Border.Resources>
+      <Border.RenderTransform>
+        <TranslateTransform Y="0" />
+      </Border.RenderTransform>
+      <Grid>
+        <TextBlock Text="{Binding Message}" Foreground="White" FontSize="12" TextWrapping="Wrap" />
+      </Grid>
+      <Border.Triggers>
+        <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+          <BeginStoryboard Storyboard="{StaticResource Enter}"/>
+        </EventTrigger>
+      </Border.Triggers>
+      <Border.Style>
+        <Style TargetType="Border">
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding IsClosing}" Value="True">
+              <DataTrigger.EnterActions>
+                <BeginStoryboard Storyboard="{StaticResource Exit}"/>
+              </DataTrigger.EnterActions>
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </Border.Style>
+    </Border>
+  </DataTemplate>
+
+  <!-- simple chat bubble styles -->
+  <Style x:Key="UserBubble" TargetType="Border">
+    <Setter Property="Background" Value="#DCF8C6" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="Margin" Value="6" />
+  </Style>
+
+  <Style x:Key="AiBubble" TargetType="Border">
+    <Setter Property="Background" Value="#EEEEFF" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="Margin" Value="6" />
+  </Style>
+</ResourceDictionary>

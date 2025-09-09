@@ -1,0 +1,40 @@
+<!-- Simple ProductView removed; keeping the richer MaterialDesign view below -->
+<UserControl x:Class="SalesManagerApp.Views.ProductView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8" FocusManager.IsFocusScope="True">
+      <TextBox x:Name="SearchBox" Width="360" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MaterialDesignFloatingHintTextBox}" AutomationProperties.Name="Search" TabIndex="1" />
+      <Button x:Name="BtnSearch" Content="🔍" Command="{Binding SearchCommand}" Margin="8,0,0,0" Style="{StaticResource RoundedButton}" AutomationProperties.Name="Search" TabIndex="2" />
+      <Button x:Name="BtnNew" Content="＋" Command="{Binding NewCommand}" Margin="8,0,0,0" Style="{StaticResource RoundedButton}" ToolTip="New (Ctrl+N)" AutomationProperties.Name="Create new product" TabIndex="3" />
+      <Button x:Name="BtnExport" Content="⬆" Command="{Binding ExportCommand}" Margin="8,0,0,0" Style="{StaticResource RoundedButton}" AutomationProperties.Name="Export" TabIndex="4" />
+      <Button x:Name="BtnImport" Content="⬇" Command="{Binding ImportCommand}" Margin="8,0,0,0" Style="{StaticResource RoundedButton}" AutomationProperties.Name="Import" TabIndex="5" />
+    </StackPanel>
+
+  <DataGrid Grid.Row="1" Style="{StaticResource CardDataGrid}" ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" AutoGenerateColumns="False" CanUserAddRows="False" RowHeaderWidth="0" Margin="0" IsReadOnly="True" AutomationProperties.Name="Product list" KeyboardNavigation.TabIndex="6">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="100"/>
+        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+        <DataGridTextColumn Header="Brand" Binding="{Binding Brand}" Width="120"/>
+        <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="120"/>
+        <DataGridTextColumn Header="Price" Binding="{Binding Price}" Width="100"/>
+        <DataGridTextColumn Header="Stock" Binding="{Binding Stock}" Width="80"/>
+  <DataGridTemplateColumn Header="Actions" Width="120">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal">
+    <Button Content="✎" Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Margin="4,0" ToolTip="Edit" />
+    <Button Content="🗑" Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Margin="4,0" ToolTip="Delete" />
+              </StackPanel>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>

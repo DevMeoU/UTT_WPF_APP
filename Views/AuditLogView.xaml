@@ -1,0 +1,26 @@
+<UserControl x:Class="SalesManagerApp.Views.AuditLogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8">
+      <TextBox Width="360" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" />
+      <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="8,0,0,0" />
+    </StackPanel>
+
+    <DataGrid Grid.Row="1" ItemsSource="{Binding Logs}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Time" Binding="{Binding Timestamp}" Width="160" />
+        <DataGridTextColumn Header="UserId" Binding="{Binding UserId}" Width="80" />
+        <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="120" />
+        <DataGridTextColumn Header="Entity" Binding="{Binding Entity}" Width="120" />
+        <DataGridTextColumn Header="EntityId" Binding="{Binding EntityId}" Width="80" />
+        <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="*" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>

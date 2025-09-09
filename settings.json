@@ -1,0 +1,6 @@
+﻿{
+  "EncryptedApiKey": "",
+  "Model": "gpt-4o-mini",
+  "Temperature": 0.2,
+  "MaxTokens": 800
+}
